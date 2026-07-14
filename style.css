@@ -1,0 +1,599 @@
+/* ==========================================================================
+   Sleep Tracker — Night Sky Theme
+   ========================================================================== */
+
+:root {
+  /* Colors */
+  --color-bg-start: #0b0e2a;
+  --color-bg-mid: #131a3d;
+  --color-bg-end: #1b1f4b;
+  --color-surface: rgba(255, 255, 255, 0.06);
+  --color-surface-solid: #1b2150;
+  --color-surface-hover: rgba(255, 255, 255, 0.1);
+  --color-border: rgba(255, 255, 255, 0.12);
+  --color-border-strong: rgba(178, 168, 255, 0.4);
+
+  --color-accent: #8b7bff;
+  --color-accent-light: #b6a8ff;
+  --color-accent-dark: #6a5acd;
+  --color-accent-glow: rgba(139, 123, 255, 0.45);
+
+  --color-text: #f2f1ff;
+  --color-text-muted: #b9b8d9;
+  --color-text-faint: #8482a8;
+
+  --color-success: #7fe0b6;
+  --color-warning: #ffce7a;
+  --color-danger: #ff8a8a;
+  --color-danger-strong: #ff5c7a;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+
+  /* Radius & shadow */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-round: 999px;
+  --shadow-card: 0 10px 30px rgba(3, 5, 25, 0.45);
+  --shadow-card-hover: 0 16px 40px rgba(3, 5, 25, 0.6);
+  --shadow-glow: 0 0 0 4px var(--color-accent-glow);
+
+  /* Motion */
+  --transition-fast: 0.2s ease;
+  --transition-base: 0.3s ease;
+
+  --max-width: 960px;
+}
+
+/* ==========================================================================
+   Reset & base
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+  color: var(--color-text);
+  background:
+    radial-gradient(circle at 15% 8%, rgba(255, 255, 255, 0.9) 0px, rgba(255, 255, 255, 0.9) 1px, transparent 2px),
+    radial-gradient(circle at 82% 15%, rgba(255, 255, 255, 0.7) 0px, rgba(255, 255, 255, 0.7) 1px, transparent 2px),
+    radial-gradient(circle at 60% 5%, rgba(255, 255, 255, 0.6) 0px, rgba(255, 255, 255, 0.6) 1px, transparent 2px),
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.5) 0px, rgba(255, 255, 255, 0.5) 1px, transparent 2px),
+    radial-gradient(circle at 90% 30%, rgba(255, 255, 255, 0.4) 0px, rgba(255, 255, 255, 0.4) 1px, transparent 2px),
+    radial-gradient(circle at 45% 12%, rgba(255, 255, 255, 0.5) 0px, rgba(255, 255, 255, 0.5) 1px, transparent 2px),
+    linear-gradient(160deg, var(--color-bg-start) 0%, var(--color-bg-mid) 45%, var(--color-bg-end) 100%);
+  background-attachment: fixed;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+
+.app-header {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: var(--space-xl) var(--space-md) var(--space-xl);
+  background: radial-gradient(ellipse at top, rgba(139, 123, 255, 0.25), transparent 70%);
+}
+
+.app-header::before {
+  /* moon */
+  content: "";
+  position: absolute;
+  top: 18px;
+  right: 12%;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff8e6, #ffe9a8 60%, #f4d896 100%);
+  box-shadow: 0 0 30px 6px rgba(255, 233, 168, 0.35);
+  opacity: 0.9;
+}
+
+.app-header h1 {
+  font-size: 2.25rem;
+  background: linear-gradient(90deg, var(--color-accent-light), #fff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.app-header .tagline {
+  margin-top: var(--space-sm);
+  color: var(--color-text-muted);
+  font-size: 1rem;
+}
+
+/* ==========================================================================
+   Layout
+   ========================================================================== */
+
+main {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-md) var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+}
+
+section h2 {
+  font-size: 1.35rem;
+  margin-bottom: var(--space-md);
+  color: var(--color-text);
+}
+
+/* ==========================================================================
+   Card base
+   ========================================================================== */
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(10px);
+  animation: card-enter 0.5s ease both;
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Log Sleep form
+   ========================================================================== */
+
+#log-sleep h2 {
+  margin-bottom: var(--space-lg);
+}
+
+#sleep-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.form-group label,
+.form-group legend {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  padding: 0;
+}
+
+.optional-label {
+  font-weight: 400;
+  color: var(--color-text-faint);
+}
+
+input[type="date"],
+input[type="time"],
+textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--color-text);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.9rem;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.85);
+  cursor: pointer;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 4.5rem;
+  font-family: inherit;
+}
+
+input[type="date"]::placeholder,
+input[type="time"]::placeholder,
+textarea::placeholder {
+  color: var(--color-text-faint);
+}
+
+input[type="date"]:hover,
+input[type="time"]:hover,
+textarea:hover {
+  border-color: var(--color-border-strong);
+}
+
+input[type="date"]:focus,
+input[type="time"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-glow);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Quality selector */
+
+.quality-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+.quality-btn {
+  flex: 1 1 3rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  line-height: 1;
+  padding: 0.65rem 0.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: transform var(--transition-fast), border-color var(--transition-fast),
+    background var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.quality-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-border-strong);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.quality-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-glow);
+}
+
+.quality-btn:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.quality-btn[aria-checked="true"] {
+  background: linear-gradient(160deg, var(--color-accent), var(--color-accent-dark));
+  border-color: var(--color-accent-light);
+  box-shadow: 0 6px 18px var(--color-accent-glow);
+  transform: translateY(-2px) scale(1.05);
+}
+
+/* Buttons */
+
+.btn {
+  font: inherit;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 1.4rem;
+  cursor: pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+    background var(--transition-fast), opacity var(--transition-fast);
+}
+
+.btn-primary {
+  align-self: flex-start;
+  color: #14163a;
+  background: linear-gradient(120deg, var(--color-accent-light), var(--color-accent));
+  box-shadow: 0 8px 20px var(--color-accent-glow);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px var(--color-accent-glow);
+}
+
+.btn-primary:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-glow), 0 8px 20px var(--color-accent-glow);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn:disabled,
+.btn[aria-busy="true"] {
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn[aria-busy="true"] {
+  color: transparent;
+  position: relative;
+}
+
+.btn[aria-busy="true"]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 2px solid rgba(20, 22, 58, 0.35);
+  border-top-color: #14163a;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   Summary stats
+   ========================================================================== */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+.stat-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+  animation: card-enter 0.5s ease both;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-text);
+  background: linear-gradient(90deg, var(--color-accent-light), #fff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ==========================================================================
+   History
+   ========================================================================== */
+
+.table-wrapper {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+#history-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#history-table thead th {
+  text-align: left;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-faint);
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+#history-list .entry-item {
+  border-bottom: 1px solid var(--color-border);
+  transition: background var(--transition-fast);
+}
+
+#history-list .entry-item:last-child {
+  border-bottom: none;
+}
+
+#history-list .entry-item:hover {
+  background: var(--color-surface-hover);
+}
+
+#history-list .entry-item td {
+  padding: var(--space-md);
+  font-size: 0.92rem;
+  color: var(--color-text);
+  vertical-align: middle;
+}
+
+#history-list .entry-item .entry-quality {
+  font-size: 1.1rem;
+}
+
+.delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  margin-left: auto;
+  color: var(--color-danger);
+  background: rgba(255, 138, 138, 0.1);
+  border: 1px solid rgba(255, 138, 138, 0.25);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 1rem;
+  line-height: 1;
+  transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.delete-btn:hover {
+  background: rgba(255, 92, 122, 0.2);
+  border-color: var(--color-danger-strong);
+}
+
+.delete-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 138, 138, 0.35);
+}
+
+.delete-btn:active {
+  transform: scale(0.92);
+}
+
+/* Empty state */
+
+.empty-state {
+  padding: var(--space-xl) var(--space-md);
+  text-align: center;
+  color: var(--color-text-faint);
+  font-size: 0.95rem;
+}
+
+#history-table:has(#history-list:empty) {
+  display: none;
+}
+
+#history-empty-state {
+  display: none;
+}
+
+.table-wrapper:has(#history-list:empty) #history-empty-state {
+  display: block;
+}
+
+/* ==========================================================================
+   Trends
+   ========================================================================== */
+
+.chart-wrapper {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-lg);
+}
+
+#sleepChart {
+  width: 100%;
+  height: 260px;
+  display: block;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.app-footer {
+  text-align: center;
+  padding: var(--space-lg) var(--space-md) var(--space-xl);
+  color: var(--color-text-faint);
+  font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   Responsive breakpoints
+   ========================================================================== */
+
+@media (min-width: 640px) {
+  #sleep-form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  #sleep-form .form-group:nth-child(1),
+  #sleep-form #quality-group,
+  #sleep-form .form-group:has(#sleep-notes),
+  #sleep-form .btn-primary {
+    grid-column: 1 / -1;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .app-header h1 {
+    font-size: 2.75rem;
+  }
+
+  main {
+    padding-left: var(--space-xl);
+    padding-right: var(--space-xl);
+  }
+
+  .card {
+    padding: var(--space-xl);
+  }
+}
