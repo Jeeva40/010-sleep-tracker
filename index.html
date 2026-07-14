@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sleep Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <h1>Sleep Tracker</h1>
+    <p class="tagline">Log your nights, spot your patterns, sleep better.</p>
+  </header>
+
+  <main>
+
+    <section id="log-sleep" class="card" aria-labelledby="log-sleep-heading">
+      <h2 id="log-sleep-heading">Log Sleep</h2>
+      <form id="sleep-form" novalidate>
+
+        <div class="form-group">
+          <label for="sleep-date">Date</label>
+          <input type="date" id="sleep-date" name="sleep-date" required>
+        </div>
+
+        <div class="form-group">
+          <label for="bedtime">Bedtime</label>
+          <input type="time" id="bedtime" name="bedtime" required>
+        </div>
+
+        <div class="form-group">
+          <label for="wake-time">Wake time</label>
+          <input type="time" id="wake-time" name="wake-time" required>
+        </div>
+
+        <fieldset class="form-group" id="quality-group">
+          <legend>Sleep quality</legend>
+          <div class="quality-selector" role="radiogroup" aria-label="Sleep quality">
+            <button type="button" class="quality-btn" data-quality="1" role="radio" aria-checked="false" aria-label="Poor">
+              <span aria-hidden="true">😣</span>
+            </button>
+            <button type="button" class="quality-btn" data-quality="2" role="radio" aria-checked="false" aria-label="Fair">
+              <span aria-hidden="true">😕</span>
+            </button>
+            <button type="button" class="quality-btn" data-quality="3" role="radio" aria-checked="false" aria-label="Okay">
+              <span aria-hidden="true">😐</span>
+            </button>
+            <button type="button" class="quality-btn" data-quality="4" role="radio" aria-checked="false" aria-label="Good">
+              <span aria-hidden="true">🙂</span>
+            </button>
+            <button type="button" class="quality-btn" data-quality="5" role="radio" aria-checked="false" aria-label="Excellent">
+              <span aria-hidden="true">😄</span>
+            </button>
+          </div>
+          <input type="hidden" id="sleep-quality" name="sleep-quality" value="">
+        </fieldset>
+
+        <div class="form-group">
+          <label for="sleep-notes">Notes <span class="optional-label">(optional)</span></label>
+          <textarea id="sleep-notes" name="sleep-notes" rows="3" placeholder="Anything that affected your sleep..."></textarea>
+        </div>
+
+        <button type="submit" id="save-entry-btn" class="btn btn-primary">Save Entry</button>
+      </form>
+    </section>
+
+    <section id="summary" aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Summary</h2>
+      <div class="stats-grid">
+        <div class="stat-card" id="avg-duration-card">
+          <span class="stat-label">Avg. Sleep (7 days)</span>
+          <span class="stat-value" id="avg-duration">--</span>
+        </div>
+        <div class="stat-card" id="streak-card">
+          <span class="stat-label">Current Streak</span>
+          <span class="stat-value" id="current-streak">--</span>
+        </div>
+        <div class="stat-card" id="last-night-card">
+          <span class="stat-label">Last Night</span>
+          <span class="stat-value" id="last-night-duration">--</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="history" aria-labelledby="history-heading">
+      <h2 id="history-heading">History</h2>
+      <div class="table-wrapper">
+        <table id="history-table">
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Bedtime</th>
+              <th scope="col">Wake time</th>
+              <th scope="col">Duration</th>
+              <th scope="col">Quality</th>
+              <th scope="col"><span class="sr-only">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="history-list">
+            <!-- entries injected here by script.js, e.g. as .entry-item rows -->
+          </tbody>
+        </table>
+        <p id="history-empty-state" class="empty-state">No sleep logged yet.</p>
+      </div>
+    </section>
+
+    <section id="trends" aria-labelledby="trends-heading">
+      <h2 id="trends-heading">Trends</h2>
+      <div class="chart-wrapper">
+        <canvas id="sleepChart" aria-label="Weekly sleep duration chart" role="img"></canvas>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>&copy; 2026 Sleep Tracker. Your data stays on your device.</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
