@@ -69,14 +69,7 @@ body {
   min-height: 100vh;
   font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
   color: var(--color-text);
-  background:
-    radial-gradient(circle at 15% 8%, rgba(255, 255, 255, 0.9) 0px, rgba(255, 255, 255, 0.9) 1px, transparent 2px),
-    radial-gradient(circle at 82% 15%, rgba(255, 255, 255, 0.7) 0px, rgba(255, 255, 255, 0.7) 1px, transparent 2px),
-    radial-gradient(circle at 60% 5%, rgba(255, 255, 255, 0.6) 0px, rgba(255, 255, 255, 0.6) 1px, transparent 2px),
-    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.5) 0px, rgba(255, 255, 255, 0.5) 1px, transparent 2px),
-    radial-gradient(circle at 90% 30%, rgba(255, 255, 255, 0.4) 0px, rgba(255, 255, 255, 0.4) 1px, transparent 2px),
-    radial-gradient(circle at 45% 12%, rgba(255, 255, 255, 0.5) 0px, rgba(255, 255, 255, 0.5) 1px, transparent 2px),
-    linear-gradient(160deg, var(--color-bg-start) 0%, var(--color-bg-mid) 45%, var(--color-bg-end) 100%);
+  background: linear-gradient(160deg, var(--color-bg-start) 0%, var(--color-bg-mid) 45%, var(--color-bg-end) 100%);
   background-attachment: fixed;
   line-height: 1.5;
 }
@@ -114,7 +107,14 @@ p {
   overflow: hidden;
   text-align: center;
   padding: var(--space-xl) var(--space-md) var(--space-xl);
-  background: radial-gradient(ellipse at top, rgba(139, 123, 255, 0.25), transparent 70%);
+  background:
+    radial-gradient(circle at 15% 25%, rgba(255, 255, 255, 0.9) 0px, rgba(255, 255, 255, 0.9) 1px, transparent 2px),
+    radial-gradient(circle at 82% 55%, rgba(255, 255, 255, 0.7) 0px, rgba(255, 255, 255, 0.7) 1px, transparent 2px),
+    radial-gradient(circle at 60% 15%, rgba(255, 255, 255, 0.6) 0px, rgba(255, 255, 255, 0.6) 1px, transparent 2px),
+    radial-gradient(circle at 30% 75%, rgba(255, 255, 255, 0.5) 0px, rgba(255, 255, 255, 0.5) 1px, transparent 2px),
+    radial-gradient(circle at 92% 20%, rgba(255, 255, 255, 0.4) 0px, rgba(255, 255, 255, 0.4) 1px, transparent 2px),
+    radial-gradient(circle at 45% 45%, rgba(255, 255, 255, 0.5) 0px, rgba(255, 255, 255, 0.5) 1px, transparent 2px),
+    radial-gradient(ellipse at top, rgba(139, 123, 255, 0.25), transparent 70%);
 }
 
 .app-header::before {
@@ -439,11 +439,14 @@ textarea:focus {
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
 }
 
 #history-table {
   width: 100%;
+  min-width: 560px;
   border-collapse: collapse;
 }
 
@@ -455,6 +458,7 @@ textarea:focus {
   color: var(--color-text-faint);
   padding: var(--space-md);
   border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
 }
 
 #history-list .entry-item {
@@ -475,6 +479,7 @@ textarea:focus {
   font-size: 0.92rem;
   color: var(--color-text);
   vertical-align: middle;
+  white-space: nowrap;
 }
 
 #history-list .entry-item .entry-quality {
